@@ -278,7 +278,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei
 <div class="hd">
 <button class="hd-back" id="hdBack">← 返回</button>
 <h1 id="hdTitle">🔧 NFC 工具清点</h1>
-<button class="hd-ver" id="btnVer">V1.030</button>
+<button class="hd-ver" id="btnVer">V1.031</button>
 </div>
 
 <!-- ===== MAIN VIEW ===== -->
@@ -848,9 +848,10 @@ function clCfg(){
   try{var s=localStorage.getItem(CL_OVERRIDE);
     if(s){var o=JSON.parse(s);if(o&&typeof o==='object'){for(var k in d){if(o[k]!==undefined&&typeof o[k]===typeof d[k])d[k]=o[k]}}}
   }catch(e){}
-  d.on=!!(d.on&&String(d.endpoint||'').trim()&&String(d.key||'').trim());
+  d.on=!!d.on;
   return d;
 }
+function clBase(){var c=clCfg();return c.endpoint?String(c.endpoint).replace(/\/+$/,''):''}
 function clSaveOverride(c){try{if(c)localStorage.setItem(CL_OVERRIDE,JSON.stringify(c));else localStorage.removeItem(CL_OVERRIDE);}catch(e){}}
 function clQn(){var e=$('cfgQn');if(e)e.textContent=clQueue().length}
 
@@ -892,8 +893,8 @@ function cfgRefresh(){
   var c=clCfg(),st=$('cfgState'),tx=$('cfgStateTxt');if(!st)return;
   var ok=!!c.on;
   st.className='cfg-state '+(ok?'cfg-on':'cfg-off');
-  tx.textContent=ok?('已配置，清点结束后自动上报'+(c.endpoint?('　·　'+c.endpoint):''))
-                 :'未配置：请在下方「高级」填入云端地址与口令';
+  tx.textContent=ok?('已开启，结束后自动上报　·　'+(c.endpoint?c.endpoint:'同源模式，无需填写'))
+                 :'上报已关闭';
   var ep=$('cfgEp');if(ep&&!ep.value)ep.value=c.endpoint||'';
   var ky=$('cfgKey');if(ky&&!ky.value)ky.value=c.key||'';
   clQn();
@@ -901,7 +902,7 @@ function cfgRefresh(){
 function cfgReport(msg,cls){var b=$('cfgReport');if(b)b.innerHTML=msg?'<div class="'+cls+'">'+msg+'</div>':'';}
 function cfgTest(){
   var ep=($('cfgEp').value||'').trim().replace(/\/+$/,'');
-  if(!/^(https?:\/\/)/.test(ep)||!/[.\/]/.test(ep.replace(/^https?:\/\//,''))){cfgReport('请填写正确的云端地址','cl-bad');return}
+  if(ep&&!/^https?:\/\//.test(ep)){cfgReport('自定义地址需 http(s):// 开头；留空表示同源','cl-bad');return}
   cfgReport('正在检测云端服务…','cl-ok');
   clTimeout(fetch(ep+'/api/health',{cache:'no-store'}),12000).then(function(r){return r.json()}).then(function(d){
     if(!d||!d.ok){cfgReport('服务返回异常，请确认 Worker 已部署、已建表并绑定数据库','cl-bad');return}
@@ -913,7 +914,7 @@ function cfgTest(){
 $('cfgAdvBtn').addEventListener('click',function(){var a=$('cfgAdv');a.classList.toggle('open');this.textContent=a.classList.contains('open')?'收起高级设置':'高级：修改云端地址 / 口令'});
 $('cfgSave').addEventListener('click',function(){
   var ep=($('cfgEp').value||'').trim().replace(/\/+$/,''),ky=($('cfgKey').value||'').trim();
-  if(!ep||!ky){toast('地址与口令都要填写','err');return}
+  if(ep&&!/^https?:\/\//.test(ep)){toast('自定义地址需 http(s):// 开头，留空为同源','err');return}
   clSaveOverride({on:true,endpoint:ep,key:ky});
   var c2=$('cfgKey');cfgReport('已保存到本机。要让全员免填写，请同步写入 index.html 顶部配置区。','cl-ok');
   cfgRefresh();toast('云端配置已保存，自动上报已开启','ok',2600);clFlush();
@@ -949,9 +950,11 @@ function clTimeout(p,ms){return new Promise(function(res,rej){var t=setTimeout(f
   p.then(function(v){clearTimeout(t);res(v)},function(e){clearTimeout(t);rej(e)})})}
 function clSend(entry){
   var c=clCfg();
-  if(!c.on)return Promise.reject(new Error('未配置云端'));
-  return clTimeout(fetch(c.endpoint.replace(/\/+$/,'')+'/api/records',{
-    method:'POST',headers:{'Content-Type':'application/json','X-Write-Key':c.key},
+  if(!c.on)return Promise.reject(new Error('云端上报已关闭'));
+  var h={'Content-Type':'application/json'};
+  if(c.key)h['X-Write-Key']=c.key;
+  return clTimeout(fetch(clBase()+'/api/records',{
+    method:'POST',headers:h,
     body:JSON.stringify(clPayload(entry))
   }),15000).then(function(r){
     return r.json().catch(function(){return{}}).then(function(d){
@@ -1266,6 +1269,7 @@ $('dtRetry').addEventListener('click',function(){
 
 /* ===== SECTION: changelog ===== */
 var CHANGELOG=[
+{v:'V1.031',d:'支持 Cloudflare Pages 同源部署：网页与接口放在同一网址下，云端地址与口令留空即可自动上报，员工无需任何配置。配色与默认主题保持 V1.030 不变。'},
 {v:'V1.030',d:'界面改版：默认配色改为钉钉风格蓝白（按钮等功能色保持不变），新增配色方案，可在深蓝工业、蓝白、淡紫白、暖米白、青绿白之间切换并自动记住；云端接入改为「唯一配置区」——管理员配置一次后全员打开即自动上报，同事无需再填写任何地址或口令，并在版本面板下方提供连接状态自检与本机覆盖入口。'},
 {v:'V1.029',d:'新增云端共享：记录与清点结果自动上报云端，钉钉工作台查看端可同步查看历史记录与遗漏名单；支持管理员开启异常自动通知、组织成员共同设置最多 3 位指定人，异常时群内 @ 或工作通知直达。'},
 {v:'V1.028',d:'新增钉钉数据同步：记录、清点、历史三类数据可在结束后自动推送到钉钉群机器人，支持「自定义关键词」与「加签」两种安全校验方式，含待同步队列、失败自动重试与逐条同步状态标记。'},

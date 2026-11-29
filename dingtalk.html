@@ -736,6 +736,7 @@ var CK='tc_ding_cfg_v1', VK='tc_ding_views_v1';
    唯一配置区 —— 管理员填一次，员工打开即用（本文件同样适用）
    endpoint: 云端自定义域名（不带结尾斜杠）  read: READ_KEY
    ============================================================ */
+var SAME_ORIGIN=(location.protocol==='https:'||location.protocol==='http:');
 var BUILTIN_VIEW={endpoint:'',read:''};
 var CFG={endpoint:BUILTIN_VIEW.endpoint,read:BUILTIN_VIEW.read,write:'',corp:'',admin:null,dense:false};
 function loadCfg(){
@@ -815,8 +816,9 @@ function seed(){
 function secureEp(u){u=String(u||'');return /^https:\/\//.test(u)||/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/.test(u)}
 function api(path,opts){
   opts=opts||{};
-  if(!CFG.endpoint)return Promise.reject(new Error('未配置云端地址'));
-  var url=CFG.endpoint.replace(/\/+$/,'')+path;
+  var base=CFG.endpoint?CFG.endpoint.replace(/\/+$/,''):'';
+  if(!base&&!SAME_ORIGIN)return Promise.reject(new Error('未配置云端地址'));
+  var url=base+path;
   var h={'Content-Type':'application/json'};
   if(CFG.read)h['X-Read-Key']=CFG.read;
   if(CFG.write)h['X-Write-Key']=CFG.write;
@@ -831,7 +833,7 @@ function api(path,opts){
 function actor(){return CFG.admin?{userid:CFG.admin.userid,name:CFG.admin.name,isAdmin:!!CFG.admin.isAdmin}:{userid:'',name:'组织成员',isAdmin:false}}
 
 function refresh(silent){
-  if(!CFG.endpoint){
+  if(!CFG.endpoint&&!SAME_ORIGIN){
     S.demo=true;S.records=seed();S.err='';S.loading=false;
     if(!S.config.people.length)S.config={notifyEnabled:true,channel:'group',people:[
       {userid:'demo_zhang',name:'张工（演示）',mobile:'13800000001'},
@@ -1390,7 +1392,7 @@ $('btnSaveCloud').addEventListener('click',function(){
   if(ep&&!secureEp(ep)){toast('云端地址需 https://（本机调试可用 http://127.0.0.1）','bad',3400);return}
   CFG.endpoint=ep;CFG.read=$('cRead').value.trim();CFG.write=$('cWrite').value.trim();CFG.corp=$('cCorp').value.trim();
   saveCfg();
-  if(!ep){S.demo=true;refresh();closeSheets();toast('已切换为演示数据','warn');return}
+  if(!ep&&!SAME_ORIGIN){S.demo=true;refresh();closeSheets();toast('已切换为演示数据','warn');return}
   var b=this,old=b.textContent;b.disabled=true;b.textContent='连接中…';
   refresh(true).then(function(){
     b.disabled=false;b.textContent=old;
@@ -1401,7 +1403,7 @@ $('btnSaveCloud').addEventListener('click',function(){
 $('btnTestConn').addEventListener('click',function(){
   var ep=$('cEndpoint').value.trim().replace(/\/+$/,'');
   var box=$('connReport');box.textContent='';
-  if(!secureEp(ep)){box.appendChild(el('div','notice n-bad','请填写 https 云端地址（本机调试可用 http://127.0.0.1）'));return}
+  if(ep&&!secureEp(ep)){box.appendChild(el('div','notice n-bad','自定义地址需 https://；留空表示同源'));return}
   box.appendChild(el('div','notice n-info','正在检测…'));
   var ctl=('AbortController'in window)?new AbortController():null;
   var tm=setTimeout(function(){if(ctl)ctl.abort()},12000);
@@ -1439,7 +1441,7 @@ $('btnDingAuth').addEventListener('click',function(){
     toast('未检测到钉钉环境，请在钉钉中打开，或使用管理员口令','warn',3600);return;
   }
   if(!CFG.corp){toast('请先在「云端连接」填写企业 CorpId','bad',3200);switchPane('cloud');return}
-  if(!CFG.endpoint){toast('请先配置云端地址','bad');switchPane('cloud');return}
+  if(!CFG.endpoint&&!SAME_ORIGIN){toast('请先配置云端地址','bad');switchPane('cloud');return}
   var b=this,old=b.textContent;b.disabled=true;b.textContent='验证中…';
   dd.runtime.permission.requestAuthCode({corpId:CFG.corp,
     onSuccess:function(info){
@@ -1457,7 +1459,7 @@ $('btnDingAuth').addEventListener('click',function(){
 $('btnAdminKey').addEventListener('click',function(){
   var k=$('cAdminKey').value.trim();
   if(!k){toast('请输入管理员口令','bad');return}
-  if(!CFG.endpoint){toast('请先配置云端地址','bad');switchPane('cloud');return}
+  if(!CFG.endpoint&&!SAME_ORIGIN){toast('请先配置云端地址','bad');switchPane('cloud');return}
   var b=this,old=b.textContent;b.disabled=true;b.textContent='验证中…';
   api('/api/auth',{method:'POST',body:{adminKey:k}}).then(function(d){
     CFG.admin={userid:(d.user&&d.user.userid)||'admin',name:(d.user&&d.user.name)||'管理员',isAdmin:true,via:'passcode',key:k};
@@ -1487,7 +1489,7 @@ $('btnWipe').addEventListener('click',function(){
   renderAll();
   renderThemeGrid();
   refresh(true);
-  if(CFG.endpoint)setConn('','连接中');else setConn('demo','演示数据');
+  if(CFG.endpoint||SAME_ORIGIN)setConn('','连接中');else setConn('demo','演示数据');
   window.addEventListener('online',function(){if(CFG.endpoint)refresh(true)});
   document.addEventListener('visibilitychange',function(){
     if(!document.hidden&&CFG.endpoint&&Date.now()-S.lastSync>60000)refresh(true);
