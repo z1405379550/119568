@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="blue-white">
 <head>
 <script>
 !(function(j,a,g){j.__itrace_conf = {bid: 'f43basl8-6nqu7l3w',rel: '0.0.1', spa: true, uid: '', plugins:['jserror','interface','perf','resource','flow','blank']};var b = a.createElement("script");var d = a.getElementsByTagName("script")[0];b.type = "text/javascript";b.crossorigin = true;b.async = true;b.onload = function(){j.__itrace && j.__itrace.setReady()};d.parentNode.insertBefore(b,d);b.src = g})(window, document, "https://g.alicdn.com/woodpeckerx/itrace-next/itrace.iife.js")
@@ -10,141 +10,263 @@
 <meta name="theme-color" content="#1a1a2e">
 <link rel="manifest" href="manifest.json">
 <style>
+/* ===== SECTION: theme-tokens ===== */
+:root{
+  --bg:#1A1A2E; --sf:#16213E; --sf2:#1E2A44; --ui:#0D1B3E;
+  --t1:#E0E0E0; --t2:#94A3B8; --t3:#64748B; --t4:#475569;
+  --bd:#0F3460; --bd2:#334155; --line-soft:rgb(15 52 96 / .5);
+  --mint:#00D4AA; --mint-s:#00D4AA;
+  --amber:#F59E0B; --amber-s:#F59E0B;
+  --blue:#60A5FA; --red:#EF4444; --danger:#B3212F;
+  --soft-mint-bg:rgb(0 212 170 / .15); --soft-mint-bd:rgb(0 212 170 / .32);
+  --soft-amb-bg:rgb(245 158 11 / .15); --soft-amb-bd:rgb(245 158 11 / .32);
+  --soft-red-bg:rgb(239 68 68 / .15); --soft-red-bd:rgb(239 68 68 / .32);
+  --soft-neu-bg:rgb(148 163 184 / .15); --soft-neu-bd:rgb(148 163 184 / .28);
+  --txt-ok:#00D4AA; --txt-warn:#F59E0B; --txt-err:#F87171;
+  --btn-txt:#FFFFFF; --btn-on:#1A1A2E;
+  --shadow:0 4px 14px rgba(0,0,0,.4); --mask:rgba(0,0,0,.6);
+  --warn-bg:#7C2D12; --warn-bd:#9A3412; --warn-t1:#FED7AA; --warn-t2:#FDBA74;
+  --info-bg:#1E3A5F; --info-bd:#1E40AF; --info-t1:#93C5FD;
+  --ok-bg:rgb(0 212 170 / .09); --err-bg:rgb(239 68 68 / .09);
+  --sel-bg:var(--amber); --sel-fg:#20160A; --sep:var(--bd);
+}
+html[data-theme="blue-white"]{
+  --sel-bg:#3370FF; --sel-fg:#FFFFFF; --sep:#D6E2F0;
+  --bg:#F2F6FB; --sf:#FFFFFF; --sf2:#EDF4FE; --ui:#F5F8FC;
+  --t1:#17233A; --t2:#59677B; --t3:#8090A3; --t4:#A2AEBD;
+  --bd:#DCE6F2; --bd2:#C6D6EA; --line-soft:rgb(220 230 242 / .9);
+  --mint:#12B886; --mint-s:#0A7F63;
+  --amber:#F59E0B; --amber-s:#B25E00;
+  --blue:#3370FF; --red:#E5484D; --danger:#C0353A;
+  --soft-mint-bg:rgb(18 184 134 / .12); --soft-mint-bd:rgb(18 184 134 / .30);
+  --soft-amb-bg:rgb(245 158 11 / .14); --soft-amb-bd:rgb(178 94 0 / .30);
+  --soft-red-bg:rgb(229 72 77 / .10); --soft-red-bd:rgb(192 53 58 / .28);
+  --soft-neu-bg:rgb(89 103 123 / .10); --soft-neu-bd:rgb(89 103 123 / .22);
+  --txt-ok:#0E9C7B; --txt-warn:#B25E00; --txt-err:#C0353A;
+  --btn-txt:#FFFFFF; --btn-on:#FFFFFF;
+  --shadow:0 4px 14px rgba(23,43,77,.10); --mask:rgba(23,43,77,.42);
+  --warn-bg:#FFF4E6; --warn-bd:#FFD8A8; --warn-t1:#8C4A00; --warn-t2:#A85B0A;
+  --info-bg:#EAF2FF; --info-bd:#B9D4FF; --info-t1:#1B52B8;
+  --ok-bg:rgb(18 184 134 / .08); --err-bg:rgb(229 72 77 / .07);
+}
+html[data-theme="lavender-white"]{
+  --sel-bg:#7C5CFF; --sel-fg:#FFFFFF; --sep:#DED5F5;
+  --bg:#F7F5FF; --sf:#FFFFFF; --sf2:#F1ECFD; --ui:#FAF8FF;
+  --t1:#241E3F; --t2:#5E5880; --t3:#847EA2; --t4:#A7A2BE;
+  --bd:#E4DDF7; --bd2:#D2C8EF; --line-soft:rgb(228 221 247 / .9);
+  --mint:#12B886; --mint-s:#0A7F63;
+  --amber:#F59E0B; --amber-s:#9A5200;
+  --blue:#7C5CFF; --red:#E0448C; --danger:#B02D6E;
+  --soft-mint-bg:rgb(18 184 134 / .12); --soft-mint-bd:rgb(18 184 134 / .30);
+  --soft-amb-bg:rgb(245 158 11 / .14); --soft-amb-bd:rgb(154 82 0 / .28);
+  --soft-red-bg:rgb(224 68 140 / .10); --soft-red-bd:rgb(176 45 110 / .26);
+  --soft-neu-bg:rgb(94 88 128 / .10); --soft-neu-bd:rgb(94 88 128 / .22);
+  --txt-ok:#0E9C7B; --txt-warn:#9A5200; --txt-err:#B02D6E;
+  --btn-txt:#FFFFFF; --btn-on:#FFFFFF;
+  --shadow:0 4px 14px rgba(60,45,110,.10); --mask:rgba(40,30,75,.40);
+  --warn-bg:#FFF4E6; --warn-bd:#FFD8A8; --warn-t1:#8C4A00; --warn-t2:#A85B0A;
+  --info-bg:#F0EBFF; --info-bd:#D6C9FF; --info-t1:#5A3FD1;
+  --ok-bg:rgb(18 184 134 / .08); --err-bg:rgb(224 68 140 / .07);
+}
+html[data-theme="warm-white"]{
+  --sel-bg:#2E7CD6; --sel-fg:#FFFFFF; --sep:#E2D9CB;
+  --bg:#FAF7F2; --sf:#FFFFFF; --sf2:#F3EDE3; --ui:#FDFAF5;
+  --t1:#2A241C; --t2:#665D4F; --t3:#8C8272; --t4:#B0A695;
+  --bd:#E8E0D4; --bd2:#D6CCBB; --line-soft:rgb(232 224 212 / .9);
+  --mint:#12A77E; --mint-s:#0A7A5C;
+  --amber:#E08A0B; --amber-s:#9A5E00;
+  --blue:#2E7CD6; --red:#D94F3D; --danger:#A83A2B;
+  --soft-mint-bg:rgb(18 167 126 / .12); --soft-mint-bd:rgb(13 140 105 / .30);
+  --soft-amb-bg:rgb(224 138 11 / .14); --soft-amb-bd:rgb(154 94 0 / .30);
+  --soft-red-bg:rgb(217 79 61 / .10); --soft-red-bd:rgb(168 58 43 / .26);
+  --soft-neu-bg:rgb(102 93 79 / .10); --soft-neu-bd:rgb(102 93 79 / .22);
+  --txt-ok:#0D8C69; --txt-warn:#9A5E00; --txt-err:#A83A2B;
+  --btn-txt:#FFFFFF; --btn-on:#FFFFFF;
+  --shadow:0 4px 14px rgba(80,60,30,.10); --mask:rgba(50,38,22,.40);
+  --warn-bg:#FDF0DC; --warn-bd:#F0D3A4; --warn-t1:#8C4A00; --warn-t2:#A0600C;
+  --info-bg:#E9F2FC; --info-bd:#BCD8F2; --info-t1:#1C5EA8;
+  --ok-bg:rgb(18 167 126 / .08); --err-bg:rgb(217 79 61 / .07);
+}
+html[data-theme="mint-white"]{
+  --sel-bg:#0B9E7B; --sel-fg:#FFFFFF; --sep:#CFE7DF;
+  --bg:#F1F8F6; --sf:#FFFFFF; --sf2:#E4F3EE; --ui:#F6FBF9;
+  --t1:#12302A; --t2:#4A6B63; --t3:#75948C; --t4:#9DB8B1;
+  --bd:#D8EAE4; --bd2:#BCDDD3; --line-soft:rgb(216 234 228 / .9);
+  --mint:#0FB88F; --mint-s:#08785E;
+  --amber:#EE9500; --amber-s:#9C6100;
+  --blue:#1F9BD1; --red:#DC5A55; --danger:#AB3F3B;
+  --soft-mint-bg:rgb(15 184 143 / .12); --soft-mint-bd:rgb(11 143 110 / .30);
+  --soft-amb-bg:rgb(238 149 0 / .14); --soft-amb-bd:rgb(156 97 0 / .30);
+  --soft-red-bg:rgb(220 90 85 / .10); --soft-red-bd:rgb(171 63 59 / .26);
+  --soft-neu-bg:rgb(74 107 99 / .10); --soft-neu-bd:rgb(74 107 99 / .22);
+  --txt-ok:#0B8F6E; --txt-warn:#9C6100; --txt-err:#AB3F3B;
+  --btn-txt:#FFFFFF; --btn-on:#FFFFFF;
+  --shadow:0 4px 14px rgba(20,70,60,.10); --mask:rgba(15,50,42,.40);
+  --warn-bg:#FDF1DC; --warn-bd:#F0D5A0; --warn-t1:#875000; --warn-t2:#9C6408;
+  --info-bg:#E6F4FB; --info-bd:#B4DDF0; --info-t1:#12688F;
+  --ok-bg:rgb(15 184 143 / .08); --err-bg:rgb(220 90 85 / .07);
+}
+
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100%;overflow:hidden}
-body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;background:#1a1a2e;color:#e0e0e0;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--t1);-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;transition:background .25s,color .25s}
 .app{display:flex;flex-direction:column;height:100vh;height:100dvh}
 
 /* SECTION: header */
-.hd{padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top));background:#16213e;border-bottom:1px solid #0f3460;display:flex;align-items:center;flex-shrink:0;position:relative}
-.hd h1{flex:1;text-align:center;font-size:18px;font-weight:700;color:#e0e0e0}
-.hd-back{position:absolute;left:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:#00d4aa;font-size:14px;cursor:pointer;padding:8px;display:none}
-.hd-ver{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:10px;color:#475569;margin-top:6px;cursor:pointer;padding:4px 6px}
-.hd-ver:active{color:#60a5fa}
+.hd{padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top));background:var(--sf);border-bottom:1px solid var(--bd);display:flex;align-items:center;flex-shrink:0;position:relative}
+.hd h1{flex:1;text-align:center;font-size:18px;font-weight:700;color:var(--t1)}
+.hd-back{position:absolute;left:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--mint-s);font-size:14px;cursor:pointer;padding:8px;display:none}
+.hd-ver{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:10px;color:var(--t4);margin-top:6px;cursor:pointer;padding:4px 6px}
+.hd-ver:active{color:var(--blue)}
 
 /* SECTION: status-bar */
-.sbar{display:flex;align-items:center;gap:10px;padding:10px 16px;margin:12px 16px 0;background:#16213e;border-radius:10px;border:1px solid #0f3460}
-.sdot{width:10px;height:10px;border-radius:50%;background:#334155;flex-shrink:0;transition:background .3s}
-.sdot.on{background:#00d4aa;animation:pulse 1.2s infinite}
-.sdot.chk{background:#f59e0b;animation:pulse 1.2s infinite}
+.sbar{display:flex;align-items:center;gap:10px;padding:10px 16px;margin:12px 16px 0;background:var(--sf);border-radius:10px;border:1px solid var(--bd)}
+.sdot{width:10px;height:10px;border-radius:50%;background:var(--bd2);flex-shrink:0;transition:background .3s}
+.sdot.on{background:var(--mint);animation:pulse 1.2s infinite}
+.sdot.chk{background:var(--amber);animation:pulse 1.2s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
-.stxt{flex:1;font-size:13px;color:#94a3b8}
-.stxt.on{color:#00d4aa}
-.stxt.chk{color:#f59e0b}
-.scnt{font-size:20px;font-weight:800;color:#e0e0e0;font-variant-numeric:tabular-nums;flex-shrink:0}
+.stxt{flex:1;font-size:13px;color:var(--t2)}
+.stxt.on{color:var(--mint-s)}
+.stxt.chk{color:var(--amber-s)}
+.scnt{font-size:20px;font-weight:800;color:var(--t1);font-variant-numeric:tabular-nums;flex-shrink:0}
 
 /* SECTION: buttons */
 .btns{display:flex;gap:8px;padding:10px 16px;flex-wrap:wrap;flex-shrink:0}
 .btn{flex:1;min-width:0;padding:14px 8px;border:none;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;min-height:48px;transition:transform .1s,opacity .2s;display:flex;align-items:center;justify-content:center;gap:4px}
 .btn:active:not(:disabled){transform:scale(.96)}
 .btn:disabled{opacity:.25;cursor:not-allowed}
-.b-rec{background:#0f3460;color:#00d4aa;border:1px solid #00d4aa}
-.b-end{background:#ef4444;color:#fff}
-.b-chk{background:#f59e0b;color:#1a1a2e}
-.b-clr{background:transparent;color:#94a3b8;border:1px solid #334155;font-size:13px}
-.b-hist{background:#16213e;color:#60a5fa;border:1px solid #0f3460;font-size:14px;flex:1;margin-top:4px}
+.b-rec{background:var(--sf2);color:var(--mint-s);border:1px solid var(--mint)}
+.b-end{background:var(--red);color:var(--btn-txt)}
+.b-chk{background:var(--amber);color:var(--btn-on)}
+.b-clr{background:transparent;color:var(--t2);border:1px solid var(--bd2);font-size:13px}
+.b-hist{background:var(--sf);color:var(--blue);border:1px solid var(--bd);font-size:14px;flex:1;margin-top:4px}
 
 /* SECTION: scroll */
 .scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 16px 16px}
+.scroll::-webkit-scrollbar,.clg-body::-webkit-scrollbar,.tbl-bd::-webkit-scrollbar,.hist-page::-webkit-scrollbar{width:8px;height:8px}
+.scroll::-webkit-scrollbar-track,.clg-body::-webkit-scrollbar-track,.tbl-bd::-webkit-scrollbar-track,.hist-page::-webkit-scrollbar-track{background:var(--sf2);border-radius:8px}
+.scroll::-webkit-scrollbar-thumb,.clg-body::-webkit-scrollbar-thumb,.tbl-bd::-webkit-scrollbar-thumb,.hist-page::-webkit-scrollbar-thumb{background:var(--bd2);border-radius:8px}
+.scroll::-webkit-scrollbar-thumb:hover,.clg-body::-webkit-scrollbar-thumb:hover{background:var(--mint-s)}
+*{scrollbar-width:thin;scrollbar-color:var(--bd2) var(--sf2)}
 
 /* SECTION: table */
-.tbl{margin-top:10px;border-radius:10px;overflow:hidden;border:1px solid #0f3460}
-.tbl-hd{display:flex;background:#16213e;padding:10px 12px}
+.tbl{margin-top:10px;border-radius:10px;overflow:hidden;border:1px solid var(--bd)}
+.tbl-hd{display:flex;background:var(--sf);padding:10px 12px}
 .tbl-col{flex:1;text-align:center;font-size:13px;font-weight:700}
-.tbl-col-l{color:#00d4aa}
-.tbl-col-r{color:#f59e0b}
-.tbl-bd{background:#0d1b3e;max-height:45vh;overflow-y:auto}
-.row{display:flex;padding:9px 12px;border-top:1px solid rgba(15,52,96,.5);align-items:center;min-height:38px;transition:all .5s ease}
+.tbl-col-l{color:var(--mint-s)}
+.tbl-col-r{color:var(--amber-s)}
+.tbl-bd{background:var(--ui);max-height:45vh;overflow-y:auto}
+.row{display:flex;padding:9px 12px;border-top:1px solid var(--line-soft);align-items:center;min-height:38px;transition:all .5s ease}
 .row.hide{opacity:0;max-height:0;padding:0 12px;min-height:0;overflow:hidden;border:none}
 .cell{flex:1;font-size:13px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:2px 0}
-.cell-l{color:#e0e0e0}
-.cell-r{color:#f59e0b}
-.cell-miss{color:#ef4444;font-weight:600}
-.cell-done{color:#334155;font-size:11px}
-.tbl-div-cell{width:1px;background:#0f3460;margin:0 6px;flex-shrink:0;align-self:stretch}
-.empty{text-align:center;padding:28px 16px;color:#475569;font-size:13px;line-height:1.7}
+.cell-l{color:var(--t1)}
+.cell-r{color:var(--amber-s)}
+.cell-miss{color:var(--txt-err);font-weight:600}
+.cell-done{color:var(--t3);font-size:11px}
+.tbl-div-cell{width:1px;background:var(--bd);margin:0 6px;flex-shrink:0;align-self:stretch}
+.empty{text-align:center;padding:28px 16px;color:var(--t3);font-size:13px;line-height:1.7}
 
 /* SECTION: stats */
-.stats{display:flex;justify-content:space-around;padding:12px;margin-top:10px;background:#16213e;border-radius:10px;border:1px solid #0f3460}
+.stats{display:flex;justify-content:space-around;padding:12px;margin-top:10px;background:var(--sf);border-radius:10px;border:1px solid var(--bd)}
 .st{text-align:center}
 .st-n{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
-.st-l{font-size:11px;color:#64748b;margin-top:2px}
-.n-ok{color:#00d4aa}.n-miss{color:#ef4444}.n-total{color:#00d4aa}
+.st-l{font-size:11px;color:var(--t3);margin-top:2px}
+.n-ok{color:var(--txt-ok)}.n-miss{color:var(--txt-err)}.n-total{color:var(--mint-s)}
 
 /* SECTION: history-page */
 .hist-page{display:none;flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 16px 16px}
-.hist-item{display:flex;align-items:center;padding:14px 16px;margin-bottom:8px;background:#16213e;border-radius:10px;border:1px solid #0f3460;cursor:pointer;transition:transform .1s}
+.hist-item{display:flex;align-items:center;padding:14px 16px;margin-bottom:8px;background:var(--sf);border-radius:10px;border:1px solid var(--bd);cursor:pointer;transition:transform .1s}
 .hist-item:active{transform:scale(.98)}
-.hist-name{flex:1;font-size:15px;font-weight:600;color:#e0e0e0}
+.hist-name{flex:1;font-size:15px;font-weight:600;color:var(--t1)}
 .hist-status{font-size:12px;font-weight:700;padding:4px 10px;border-radius:6px;flex-shrink:0;margin-left:8px}
-.hs-pending{background:rgba(245,158,11,.15);color:#f59e0b}
-.hs-ok{background:rgba(0,212,170,.15);color:#00d4aa}
-.hs-err{background:rgba(239,68,68,.15);color:#ef4444}
-.hist-detail{margin-top:12px;padding:14px;background:#16213e;border-radius:10px;border:1px solid #0f3460}
-.hist-detail-title{font-size:16px;font-weight:700;color:#e0e0e0;margin-bottom:8px}
-.hist-detail-meta{font-size:12px;color:#64748b;margin-bottom:12px}
+.hs-pending{background:var(--soft-amb-bg);color:var(--txt-warn);border:1px solid var(--soft-amb-bd)}
+.hs-ok{background:var(--soft-mint-bg);color:var(--txt-ok);border:1px solid var(--soft-mint-bd)}
+.hs-err{background:var(--soft-red-bg);color:var(--txt-err);border:1px solid var(--soft-red-bd)}
+.hist-detail{margin-top:12px;padding:14px;background:var(--sf);border-radius:10px;border:1px solid var(--bd)}
+.hist-detail-title{font-size:16px;font-weight:700;color:var(--t1);margin-bottom:8px}
+.hist-detail-meta{font-size:12px;color:var(--t3);margin-bottom:12px}
 .hist-detail-tbl{margin-bottom:12px}
 .hist-btn-row{display:flex;gap:8px;margin-top:12px}
-.hist-empty{text-align:center;padding:40px 16px;color:#475569;font-size:14px;line-height:1.7}
+.hist-empty{text-align:center;padding:40px 16px;color:var(--t3);font-size:14px;line-height:1.7}
 
 /* SECTION: warn/info */
-.bwarn{display:none;background:#7c2d12;border:1px solid #9a3412;border-radius:10px;padding:12px;margin:12px 16px 0}
+.bwarn{display:none;background:var(--warn-bg);border:1px solid var(--warn-bd);border-radius:10px;padding:12px;margin:12px 16px 0}
 .bwarn.show{display:block}
-.bwarn-t{font-size:14px;font-weight:700;color:#fed7aa;margin-bottom:4px}
-.bwarn-d{font-size:12px;color:#fdba74;line-height:1.6}
-.ibar{display:none;align-items:center;gap:10px;padding:10px 14px;margin:12px 16px 0;background:#1e3a5f;border:1px solid #1e40af;border-radius:10px;cursor:pointer}
+.bwarn-t{font-size:14px;font-weight:700;color:var(--warn-t1);margin-bottom:4px}
+.bwarn-d{font-size:12px;color:var(--warn-t2);line-height:1.6}
+.ibar{display:none;align-items:center;gap:10px;padding:10px 14px;margin:12px 16px 0;background:var(--info-bg);border:1px solid var(--info-bd);border-radius:10px;cursor:pointer}
 .ibar.show{display:flex}
-.ibar-t{font-size:13px;font-weight:600;color:#93c5fd}
-.ibar-s{font-size:11px;color:#60a5fa;margin-top:2px}
-.ibar-btn{background:#3b82f6;color:#fff;border:none;border-radius:8px;padding:6px 14px;font-size:12px;font-weight:700;cursor:pointer;flex-shrink:0}
-.info{margin-top:14px;padding-top:12px;border-top:1px solid #0f3460}
+.ibar-t{font-size:13px;font-weight:600;color:var(--info-t1)}
+.ibar-s{font-size:11px;color:var(--blue);margin-top:2px}
+.ibar-btn{background:var(--blue);color:var(--btn-txt);border:none;border-radius:8px;padding:6px 14px;font-size:12px;font-weight:700;cursor:pointer;flex-shrink:0}
+.info{margin-top:14px;padding-top:12px;border-top:1px solid var(--bd)}
 .inf-b{margin-bottom:10px}
-.inf-b h3{font-size:11px;font-weight:600;color:#64748b;margin-bottom:3px}
-.inf-b p{font-size:11px;color:#475569;line-height:1.6}
-.hl{color:#f59e0b;font-weight:600}
+.inf-b h3{font-size:11px;font-weight:600;color:var(--t3);margin-bottom:3px}
+.inf-b p{font-size:11px;color:var(--t3);line-height:1.6}
+.hl{color:var(--amber-s);font-weight:600}
 
 /* SECTION: toast */
 .tw{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:999;pointer-events:none}
-.tm{background:#16213e;color:#e0e0e0;padding:8px 18px;border-radius:8px;font-size:12px;border:1px solid #0f3460;box-shadow:0 4px 14px rgba(0,0,0,.4);opacity:0;transform:translateY(-6px);transition:all .3s}
+.tm{background:var(--sf);color:var(--t1);padding:8px 18px;border-radius:8px;font-size:12px;border:1px solid var(--bd);box-shadow:var(--shadow);opacity:0;transform:translateY(-6px);transition:all .3s}
 .tm.show{opacity:1;transform:translateY(0)}
-.tm.ok{border-color:rgba(0,212,170,.4);color:#00d4aa}
-.tm.err{border-color:rgba(239,68,68,.4);color:#f87171}
+.tm.ok{border-color:var(--soft-mint-bd);color:var(--txt-ok)}
+.tm.err{border-color:var(--soft-red-bd);color:var(--txt-err)}
 
 /* SECTION: changelog-modal */
-.clg-mask{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.6);z-index:1000;align-items:center;justify-content:center;padding:16px}
+.clg-mask{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:var(--mask);z-index:1000;align-items:center;justify-content:center;padding:16px}
 .clg-mask.show{display:flex}
-.clg-box{background:#16213e;border:1px solid #0f3460;border-radius:14px;width:100%;max-width:420px;max-height:75vh;display:flex;flex-direction:column;overflow:hidden}
-.clg-hd{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #0f3460;flex-shrink:0}
-.clg-title{font-size:15px;font-weight:700;color:#e0e0e0}
-.clg-close{background:none;border:none;color:#94a3b8;font-size:20px;cursor:pointer;padding:4px 8px;line-height:1}
+.clg-box{background:var(--sf);border:1px solid var(--bd);border-radius:14px;width:100%;max-width:420px;max-height:78vh;display:flex;flex-direction:column;overflow:hidden}
+.clg-hd{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--bd);flex-shrink:0}
+.clg-title{font-size:15px;font-weight:700;color:var(--t1)}
+.clg-close{background:none;border:none;color:var(--t2);font-size:20px;cursor:pointer;padding:4px 8px;line-height:1}
 .clg-body{flex:1;overflow-y:auto;padding:12px 16px;-webkit-overflow-scrolling:touch}
-.clg-sep{border:none;border-top:1px solid #0f3460;margin:10px 0}
-.clg-v{font-size:13px;font-weight:700;color:#60a5fa;margin-bottom:3px}
-.clg-d{font-size:12px;color:#94a3b8;line-height:1.5}
+.clg-sep{border:none;border-top:1px solid var(--sep);margin:10px 0}
+.clg-v{font-size:13px;font-weight:700;color:var(--blue);margin-bottom:3px}
+.clg-d{font-size:12px;color:var(--t2);line-height:1.5}
+
+/* SECTION: theme-picker */
+.thm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:2px}
+.thm-item{border:1.5px solid var(--bd);border-radius:10px;padding:8px;cursor:pointer;background:var(--ui);display:flex;flex-direction:column;gap:7px;align-items:center;transition:.16s;min-height:64px}
+.thm-item:active{transform:scale(.97)}
+.thm-item.on{border-color:var(--blue);box-shadow:0 0 0 2px rgb(51 112 255 / .16)}
+.thm-sw{display:flex;width:100%;height:22px;border-radius:6px;overflow:hidden;border:1px solid rgba(0,0,0,.08)}
+.thm-sw i{flex:1;display:block}
+.thm-sw i.dot2{flex:0 0 14px}
+.thm-nm{font-size:11px;color:var(--t2);font-weight:600;text-align:center;line-height:1.3}
+.thm-item.on .thm-nm{color:var(--blue);font-weight:800}
 
 /* SECTION: cloud-ui */
-.dt-sec{font-size:11.5px;font-weight:800;color:#ffb020;letter-spacing:.6px;margin:16px 0 8px;padding-bottom:6px;border-bottom:1px solid #0f3460;display:flex;align-items:center;gap:6px}
-.cl-ok{background:rgba(0,212,170,.09);border:1px solid rgba(0,212,170,.3);color:#8ff0d6;border-radius:10px;padding:10px 12px;font-size:11.5px;line-height:1.7;margin-top:10px}
-.cl-bad{background:rgba(239,68,68,.09);border:1px solid rgba(239,68,68,.3);color:#ffb3ba;border-radius:10px;padding:10px 12px;font-size:11.5px;line-height:1.7;margin-top:10px}
+.dt-sec{font-size:11.5px;font-weight:800;color:var(--amber-s);letter-spacing:.6px;margin:16px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:6px}
+.cl-ok{background:var(--ok-bg);border:1px solid var(--soft-mint-bd);color:var(--txt-ok);border-radius:10px;padding:10px 12px;font-size:11.5px;line-height:1.7;margin-top:10px}
+.cl-bad{background:var(--err-bg);border:1px solid var(--soft-red-bd);color:var(--txt-err);border-radius:10px;padding:10px 12px;font-size:11.5px;line-height:1.7;margin-top:10px}
+.cfg-state{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;font-size:11.5px;font-weight:700;margin-top:4px}
+.cfg-on{background:var(--soft-mint-bg);border:1px solid var(--soft-mint-bd);color:var(--txt-ok)}
+.cfg-off{background:var(--soft-amb-bg);border:1px solid var(--soft-amb-bd);color:var(--txt-warn)}
+.cfg-state i{width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+.cfg-adv{display:none;margin-top:12px;padding:12px;border:1px dashed var(--bd2);border-radius:10px;background:var(--ui)}
+.cfg-adv.open{display:block}
+.cfg-link{background:none;border:none;color:var(--t3);font-size:11px;text-decoration:underline;cursor:pointer;padding:6px 0;margin-top:6px}
+.cfg-hint{font-size:10.5px;color:var(--t3);line-height:1.65;margin:6px 0 10px}
 
 /* SECTION: dingtalk-ui */
-.dt-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(15,52,96,.5)}
+.dt-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line-soft)}
 .dt-row.dt-col{flex-direction:column;align-items:stretch;gap:6px}
-.dt-label{flex:1;font-size:13px;color:#94a3b8}
+.dt-label{flex:1;font-size:13px;color:var(--t2)}
 .dt-row.dt-col .dt-label{flex:none}
-.dt-input{background:#0d1b3e;border:1px solid #0f3460;border-radius:8px;color:#e0e0e0;font-size:13px;padding:10px;width:100%;min-height:42px}
-.dt-toggle{border:none;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer;min-height:38px;background:rgba(148,163,184,.15);color:#94a3b8}
-.dt-toggle.on{background:rgba(0,212,170,.18);color:#00d4aa}
+.dt-input{background:var(--ui);border:1px solid var(--bd);border-radius:8px;color:var(--t1);font-size:13px;padding:10px;width:100%;min-height:42px}
+.dt-input:focus{outline:none;border-color:var(--mint-s)}
+.dt-toggle{border:none;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer;min-height:38px;background:var(--soft-neu-bg);color:var(--t2)}
+.dt-toggle.on{background:var(--soft-mint-bg);color:var(--txt-ok)}
 .dt-btns{display:flex;gap:8px;margin-top:12px}
 .dt-half{flex:1;font-size:14px;padding:12px 8px}
 .dt-note{margin-top:14px}
-.dt-note p{font-size:11px;color:#64748b;line-height:1.7;margin-bottom:8px}
+.dt-note p{font-size:11px;color:var(--t3);line-height:1.7;margin-bottom:8px}
 .sync-tag{font-size:10px;padding:3px 7px;border-radius:5px;margin-left:6px;flex-shrink:0}
-.sy-none{background:rgba(148,163,184,.12);color:#64748b}
-.sy-sent{background:rgba(0,212,170,.15);color:#00d4aa}
-.sy-fail{background:rgba(239,68,68,.15);color:#f87171}
-.sy-wait{background:rgba(245,158,11,.15);color:#f59e0b}
-.b-dt{background:#16213e;color:#f59e0b;border:1px solid #0f3460;font-size:14px;flex:1;margin-top:4px}
+.sy-none{background:var(--soft-neu-bg);color:var(--t3)}
+.sy-sent{background:var(--soft-mint-bg);color:var(--txt-ok)}
+.sy-fail{background:var(--soft-red-bg);color:var(--txt-err)}
+.sy-wait{background:var(--soft-amb-bg);color:var(--txt-warn)}
+.b-dt{background:var(--sf);color:var(--amber-s);border:1px solid var(--bd);font-size:14px;flex:1;margin-top:4px}
 
 @media(min-width:768px){.scroll,.hist-page,.btns,.sbar,.bwarn,.ibar{max-width:520px;margin-left:auto;margin-right:auto}}
 </style>
@@ -156,7 +278,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei
 <div class="hd">
 <button class="hd-back" id="hdBack">← 返回</button>
 <h1 id="hdTitle">🔧 NFC 工具清点</h1>
-<button class="hd-ver" id="btnVer">V1.029</button>
+<button class="hd-ver" id="btnVer">V1.030</button>
 </div>
 
 <!-- ===== MAIN VIEW ===== -->
@@ -232,7 +354,28 @@ body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei
 <span class="clg-title">📋 版本更新日志</span>
 <button class="clg-close" id="clgClose">✕</button>
 </div>
-<div class="clg-body" id="clgBody"></div>
+<div class="clg-body">
+<div id="clgList"></div>
+<div class="dt-sec">☁️ 云端接入（管理员设一次，员工零配置）</div>
+<div class="cfg-state cfg-off" id="cfgState"><i></i><span id="cfgStateTxt">检测中…</span></div>
+<div class="dt-btns">
+<button class="btn b-clr" id="cfgRetry" style="flex:1">☁️ 重发未上报记录（<span id="cfgQn">0</span>）</button>
+</div>
+<button class="cfg-link" id="cfgAdvBtn">高级：修改云端地址 / 口令</button>
+<div class="cfg-adv" id="cfgAdv">
+<div class="cfg-hint">首次部署填这里即可；要让所有同事打开就自动上报（不用任何人填写），请把同样的地址和口令填进 <b>index.html 顶部的「唯一配置区」</b>，再重新上传该文件一次。</div>
+<div class="dt-row dt-col"><span class="dt-label">云端服务地址</span><input class="dt-input" id="cfgEp" type="url" inputmode="url" autocomplete="off" placeholder="https://api.你的域名.com"></div>
+<div class="dt-row dt-col"><span class="dt-label">写入口令</span><input class="dt-input" id="cfgKey" type="text" autocomplete="off" placeholder="WRITE_KEY"></div>
+<div class="dt-btns">
+<button class="btn b-rec dt-half" id="cfgTest">🔌 测试连接</button>
+<button class="btn b-chk dt-half" id="cfgSave">💾 保存</button>
+</div>
+<button class="cfg-link" id="cfgReset">清除本机覆盖，回到内置配置</button>
+<div id="cfgReport"></div>
+</div>
+<div class="dt-sec">🎨 配色方案</div>
+<div class="thm-grid" id="thmGrid"></div>
+</div>
 </div>
 </div>
 
@@ -244,18 +387,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei
 <button class="clg-close" id="dtClose">✕</button>
 </div>
 <div class="clg-body">
-<div class="dt-sec">☁️ 云端共享（钉钉查看端数据源）</div>
-<div class="dt-row"><span class="dt-label">上报到云端</span><button class="dt-toggle" id="clOn">已关闭</button></div>
-<div class="dt-row dt-col"><span class="dt-label">云端服务地址</span><input class="dt-input" id="clEp" type="url" inputmode="url" autocomplete="off" placeholder="https://xxx.workers.dev"></div>
-<div class="dt-row dt-col"><span class="dt-label">写入口令（与服务端 WRITE_KEY 一致）</span><input class="dt-input" id="clKey" type="text" autocomplete="off" placeholder="用于上报记录与触发通知"></div>
-<div class="dt-btns">
-<button class="btn b-rec dt-half" id="clTest">🔌 测试云端</button>
-<button class="btn b-chk dt-half" id="clSave">💾 保存云端</button>
-</div>
-<div class="dt-btns">
-<button class="btn b-clr" id="clRetry" style="flex:1">☁️ 重发未上报记录（<span id="clQn">0</span>）</button>
-</div>
-<div id="clReport"></div>
 <div class="dt-sec">🤖 群机器人直发（无云端时的备用通道）</div>
 <div class="dt-row"><span class="dt-label">启用同步到钉钉</span><button class="dt-toggle" id="dtEnabled">已关闭</button></div>
 <div class="dt-row dt-col"><span class="dt-label">机器人 Webhook 地址</span><input class="dt-input" id="dtHook" type="text" inputmode="url" autocomplete="off" placeholder="https://oapi.dingtalk.com/robot/send?access_token=..."></div>
@@ -701,21 +832,110 @@ $('installBtn').onclick=async function(){if(!ipEvt)return;ipEvt.prompt();var r=a
 window.addEventListener('appinstalled',function(){$('ibar').classList.remove('show')});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 
-/* ===== SECTION: cloud-sync ===== */
-var CL_CFG='nfc_cloud_v1',CL_Q='nfc_cloud_queue_v1',clBusy=false;
+/* ===== SECTION: config-single ===== */
+/* ============================================================
+   唯一配置区 —— 管理员只需在这里填一次
+   endpoint: 你的 Worker 自定义域名（不要带结尾斜杠）
+   key     : Cloudflare 里设置的 WRITE_KEY
+   填好后把本文件重新上传 GitHub 一次，全体员工打开即自动上报，
+   无需任何人再填写任何东西。
+   ============================================================ */
+var BUILTIN_CFG={on:true,endpoint:'',key:''};
+var CL_OVERRIDE='nfc_cloud_override_v1';
 
 function clCfg(){
-  var d={on:false,endpoint:'',key:''};
-  try{var s=localStorage.getItem(CL_CFG);if(s){var o=JSON.parse(s);if(o&&typeof o==='object'){for(var k in d){if(o[k]!==undefined&&typeof o[k]===typeof d[k])d[k]=o[k]}}}}catch(e){}
+  var d={on:BUILTIN_CFG.on,endpoint:BUILTIN_CFG.endpoint,key:BUILTIN_CFG.key};
+  try{var s=localStorage.getItem(CL_OVERRIDE);
+    if(s){var o=JSON.parse(s);if(o&&typeof o==='object'){for(var k in d){if(o[k]!==undefined&&typeof o[k]===typeof d[k])d[k]=o[k]}}}
+  }catch(e){}
+  d.on=!!(d.on&&String(d.endpoint||'').trim()&&String(d.key||'').trim());
   return d;
 }
-function clSave(c){try{localStorage.setItem(CL_CFG,JSON.stringify(c));return true}catch(e){return false}}
+function clSaveOverride(c){try{if(c)localStorage.setItem(CL_OVERRIDE,JSON.stringify(c));else localStorage.removeItem(CL_OVERRIDE);}catch(e){}}
+function clQn(){var e=$('cfgQn');if(e)e.textContent=clQueue().length}
+
+/* ===== SECTION: theme ===== */
+var THEME_KEY='nfc_theme_v1';
+var THEMES=[
+  {id:'dark',name:'当前深色',sw:['#1A1A2E','#16213E','#00D4AA','#F59E0B']},
+  {id:'blue-white',name:'蓝白',sw:['#F2F6FB','#FFFFFF','#3370FF','#12B886']},
+  {id:'lavender-white',name:'淡紫白',sw:['#F7F5FF','#FFFFFF','#7C5CFF','#E0448C']},
+  {id:'warm-white',name:'暖米白',sw:['#FAF7F2','#FFFFFF','#2E7CD6','#E08A0B']},
+  {id:'mint-white',name:'青绿白',sw:['#F1F8F6','#FFFFFF','#0FB88F','#EE9500']}
+];
+var THEME_BG={dark:'#1a1a2e','blue-white':'#F2F6FB','lavender-white':'#F7F5FF','warm-white':'#FAF7F2','mint-white':'#F1F8F6'};
+function curTheme(){var t='';try{t=localStorage.getItem(THEME_KEY)||''}catch(e){}
+  for(var i=0;i<THEMES.length;i++)if(THEMES[i].id===t)return t;
+  return 'blue-white';}
+function applyTheme(id,silent){
+  try{localStorage.setItem(THEME_KEY,id)}catch(e){}
+  document.documentElement.setAttribute('data-theme',id);
+  var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',THEME_BG[id]||'#1a1a2e');
+  if(!silent)renderThemeGrid();
+}
+function renderThemeGrid(){
+  var g=$('thmGrid');if(!g)return;g.textContent='';
+  var now=curTheme(),W=['2.2','1.6','1','1'];
+  for(var i=0;i<THEMES.length;i++){(function(t){
+    var box=document.createElement('div');box.className='thm-item'+(t.id===now?' on':'');
+    var sw=document.createElement('div');sw.className='thm-sw';
+    for(var j=0;j<t.sw.length;j++){var b=document.createElement('i');b.style.background=t.sw[j];b.style.flex=W[j];sw.appendChild(b)}
+    var nm=document.createElement('div');nm.className='thm-nm';nm.textContent=t.name;
+    box.appendChild(sw);box.appendChild(nm);
+    box.addEventListener('click',function(){applyTheme(t.id);toast('已切换配色：'+t.name,'ok')});
+    g.appendChild(box);
+  })(THEMES[i]);}
+}
+
+/* ===== SECTION: cloud-config-ui ===== */
+function cfgRefresh(){
+  var c=clCfg(),st=$('cfgState'),tx=$('cfgStateTxt');if(!st)return;
+  var ok=!!c.on;
+  st.className='cfg-state '+(ok?'cfg-on':'cfg-off');
+  tx.textContent=ok?('已配置，清点结束后自动上报'+(c.endpoint?('　·　'+c.endpoint):''))
+                 :'未配置：请在下方「高级」填入云端地址与口令';
+  var ep=$('cfgEp');if(ep&&!ep.value)ep.value=c.endpoint||'';
+  var ky=$('cfgKey');if(ky&&!ky.value)ky.value=c.key||'';
+  clQn();
+}
+function cfgReport(msg,cls){var b=$('cfgReport');if(b)b.innerHTML=msg?'<div class="'+cls+'">'+msg+'</div>':'';}
+function cfgTest(){
+  var ep=($('cfgEp').value||'').trim().replace(/\/+$/,'');
+  if(!/^(https?:\/\/)/.test(ep)||!/[.\/]/.test(ep.replace(/^https?:\/\//,''))){cfgReport('请填写正确的云端地址','cl-bad');return}
+  cfgReport('正在检测云端服务…','cl-ok');
+  clTimeout(fetch(ep+'/api/health',{cache:'no-store'}),12000).then(function(r){return r.json()}).then(function(d){
+    if(!d||!d.ok){cfgReport('服务返回异常，请确认 Worker 已部署、已建表并绑定数据库','cl-bad');return}
+    var h='<b>云端服务正常</b>　版本 '+d.version+'　'+(d.schemaReady?'数据表就绪':'数据表未建(请执行 schema.sql)')+
+      '<br>群机器人：'+(d.hasRobot?'已配置':'未配置')+'　钉钉凭证：'+(d.hasDingTalk?'已配置':'未配置')+'　工作通知：'+(d.hasWorkNotify?'可用':'未配置');
+    cfgReport(h,'cl-ok');toast('云端服务正常','ok');
+  }).catch(function(e){cfgReport('无法访问：'+(e&&e.name==='AbortError'?'超时':(e&&e.message)||'网络异常')+'（请确认已绑定自定义域名，workers.dev 在国内无法访问）','cl-bad')});
+}
+$('cfgAdvBtn').addEventListener('click',function(){var a=$('cfgAdv');a.classList.toggle('open');this.textContent=a.classList.contains('open')?'收起高级设置':'高级：修改云端地址 / 口令'});
+$('cfgSave').addEventListener('click',function(){
+  var ep=($('cfgEp').value||'').trim().replace(/\/+$/,''),ky=($('cfgKey').value||'').trim();
+  if(!ep||!ky){toast('地址与口令都要填写','err');return}
+  clSaveOverride({on:true,endpoint:ep,key:ky});
+  var c2=$('cfgKey');cfgReport('已保存到本机。要让全员免填写，请同步写入 index.html 顶部配置区。','cl-ok');
+  cfgRefresh();toast('云端配置已保存，自动上报已开启','ok',2600);clFlush();
+});
+$('cfgReset').addEventListener('click',function(){
+  clSaveOverride(null);var e=$('cfgEp'),k=$('cfgKey');if(e)e.value=BUILTIN_CFG.endpoint||'';if(k)k.value=BUILTIN_CFG.key||'';
+  cfgReport('','cl-ok');cfgRefresh();
+  toast(BUILTIN_CFG.endpoint?'已回到内置配置':'内置配置为空，仍需填写','ok');
+});
+$('cfgTest').addEventListener('click',cfgTest);
+$('cfgRetry').addEventListener('click',function(){
+  var c=clCfg();if(!c.on){toast('请先完成云端配置','err');return}
+  var list=loadHistory(),q=[];
+  for(var i=0;i<list.length;i++){var st=list[i].cloudState;if(st==='fail'||st==='wait'||!st)q.push({id:list[i].id,try:0})}
+  if(!q.length){toast('没有需要重发的记录','err');return}
+  clSetQueue(q);clBusy=false;clQn();clFlush();toast('已排队 '+q.length+' 条上报','ok');
+});
+
+/* ===== SECTION: cloud-core ===== */
+var CL_Q='nfc_cloud_queue_v1',clBusy=false;
 function clQueue(){var a=[];try{var s=localStorage.getItem(CL_Q);if(s)a=JSON.parse(s)}catch(e){}return Array.isArray(a)?a:[]}
 function clSetQueue(a){if(!Array.isArray(a))a=[];if(a.length>80)a=a.slice(0,80);try{localStorage.setItem(CL_Q,JSON.stringify(a))}catch(e){}}
-function clQn(){var e=$('clQn');if(e)e.textContent=clQueue().length}
-function clSecure(u){u=String(u||'');return /^https:\/\//.test(u)||/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/.test(u)}
-function clReady(){var c=clCfg();return !!(c.on&&clSecure(c.endpoint)&&c.key)}
-
 function clPayload(entry){
   return {record:{
     id:entry.id,name:entry.name,status:entry.status,createdAt:entry.createdAt,
@@ -727,19 +947,15 @@ function clPayload(entry){
 }
 function clTimeout(p,ms){return new Promise(function(res,rej){var t=setTimeout(function(){rej(new Error('请求超时'))},ms);
   p.then(function(v){clearTimeout(t);res(v)},function(e){clearTimeout(t);rej(e)})})}
-
 function clSend(entry){
   var c=clCfg();
-  if(!clSecure(c.endpoint))return Promise.reject(new Error('云端地址无效'));
-  if(!c.key)return Promise.reject(new Error('未填写写入口令'));
+  if(!c.on)return Promise.reject(new Error('未配置云端'));
   return clTimeout(fetch(c.endpoint.replace(/\/+$/,'')+'/api/records',{
     method:'POST',headers:{'Content-Type':'application/json','X-Write-Key':c.key},
     body:JSON.stringify(clPayload(entry))
   }),15000).then(function(r){
     return r.json().catch(function(){return{}}).then(function(d){
-      if(!r.ok||d.ok===false)throw new Error(d.error||('HTTP '+r.status));
-      return d;
-    });
+      if(!r.ok||d.ok===false)throw new Error(d.error||('HTTP '+r.status));return d;});
   });
 }
 function clMark(id,state){
@@ -753,12 +969,9 @@ function clEnqueue(id){
   if(!hit)q.unshift({id:id,try:0});
   clSetQueue(q);clMark(id,'wait');clQn();clFlush();
 }
+function clAuto(entry){if(!clCfg().on)return;clEnqueue(entry.id)}
+function clFlush(){if(clBusy||!clCfg().on||!clQueue().length)return;clBusy=true;clPump()}
 function clSig(e){return [e.status,e.missCount||0,(e.chk||[]).length,Object.keys(e.matchIds||{}).length,(e.rec||[]).length].join('|')}
-function clAuto(entry){if(!clReady())return;clEnqueue(entry.id)}
-function clFlush(){
-  if(clBusy||!clReady()||!clQueue().length)return;
-  clBusy=true;clPump();
-}
 function clPump(){
   var q=clQueue();
   if(!q.length){clBusy=false;clQn();if(VIEW==='history')renderHistList();else if(VIEW==='detail'&&activeHistId)renderHistDetail(activeHistId);return}
@@ -767,20 +980,15 @@ function clPump(){
   var sig=clSig(item);
   clSend(item).then(function(d){
     var q2=clQueue();if(q2.length)q2.shift();clSetQueue(q2);
-    // 发送途中若该记录又被更新（如登记后立即清点），必须补发最新版本
     var fresh=getHistById(task.id);
-    if(fresh&&clSig(fresh)!==sig){
-      clSetQueue([{id:task.id,try:0}].concat(clQueue()));clMark(task.id,'wait');
-    }else{
-      clMark(task.id,'sent');
-      if(d&&d.notified&&d.notified.ok)toast('云端已同步 · 已通知指定人','ok');
-    }
+    if(fresh&&clSig(fresh)!==sig){clSetQueue([{id:task.id,try:0}].concat(clQueue()));clMark(task.id,'wait')}
+    else{clMark(task.id,'sent');if(d&&d.notified&&d.notified.ok)toast('云端已同步 · 已通知指定人','ok')}
     clQn();setTimeout(clPump,500);
   },function(){
     var q2=clQueue();
     if(q2.length){q2[0].try=(q2[0].try||0)+1;
       if(q2[0].try>=4){var id=q2[0].id;q2.shift();clSetQueue(q2);clMark(id,'fail')}
-      else clSetQueue(q2);}
+      else clSetQueue(q2)}
     clQn();setTimeout(clPump,2500);
   });
 }
@@ -791,45 +999,6 @@ function clTag(item){
   if(item.cloudState==='wait')return '<span class="sync-tag sy-wait">待上云</span>';
   return '<span class="sync-tag sy-none">未上云</span>';
 }
-function clToggle(elx,on){elx.textContent=on?'已开启':'已关闭';elx.className='dt-toggle'+(on?' on':'');elx.setAttribute('data-on',on?'1':'0')}
-function clIsOn(elx){return elx.getAttribute('data-on')==='1'}
-
-$('clOn').addEventListener('click',function(){clToggle(this,!clIsOn(this))});
-$('clSave').addEventListener('click',function(){
-  var c=clCfg();
-  c.on=clIsOn($('clOn'));
-  c.endpoint=$('clEp').value.trim().replace(/\/+$/,'');
-  c.key=$('clKey').value.trim();
-  if(c.on&&!clSecure(c.endpoint)){toast('云端地址需 https://（本机调试可用 http://127.0.0.1）','err');return}
-  if(c.on&&!c.key){toast('请填写写入口令','err');return}
-  if(!clSave(c)){toast('保存失败，浏览器存储不可用','err');return}
-  toast(c.on?'云端上报已开启':'云端上报已关闭','ok');
-  clQn();if(c.on)clFlush();
-});
-$('clTest').addEventListener('click',function(){
-  var ep=$('clEp').value.trim().replace(/\/+$/,''),box=$('clReport');
-  box.textContent='';
-  if(!clSecure(ep)){box.innerHTML='<div class="cl-bad">请填写 https 云端地址（本机调试可用 http://127.0.0.1）</div>';return}
-  box.innerHTML='<div class="cl-ok">正在检测云端服务…</div>';
-  clTimeout(fetch(ep+'/api/health'),12000).then(function(r){return r.json()}).then(function(d){
-    if(!d||!d.ok){box.innerHTML='<div class="cl-bad">服务返回异常，请确认 Worker 已部署并绑定数据库(D1)</div>';return}
-    box.innerHTML='<div class="cl-ok"><b>云端服务正常</b><br>· 版本 '+escH(String(d.version||''))+
-      '<br>· 群机器人：'+(d.hasRobot?'已配置':'未配置')+
-      '<br>· 钉钉凭证：'+(d.hasDingTalk?'已配置':'未配置')+
-      '<br>· 工作通知：'+(d.hasWorkNotify?'可用':'未配置 AgentId')+'</div>';
-    toast('云端服务正常','ok');
-  }).catch(function(e){box.innerHTML='<div class="cl-bad">无法访问：'+escH(e.message||'网络异常')+'</div>'});
-});
-$('clRetry').addEventListener('click',function(){
-  if(!clReady()){toast('请先开启并保存云端设置','err');return}
-  var list=loadHistory(),q=[];
-  for(var i=0;i<list.length;i++){
-    if(list[i].cloudState==='fail'||list[i].cloudState==='wait'||!list[i].cloudState)q.push({id:list[i].id,try:0});
-  }
-  if(!q.length){toast('没有需要重发的记录','err');return}
-  clSetQueue(q);clBusy=false;clQn();clFlush();
-  toast('已排队 '+q.length+' 条上报','ok');
-});
 
 /* ===== SECTION: dingtalk-sync ===== */
 var DT_CFG='nfc_dt_cfg_v1',DT_QUEUE='nfc_dt_queue_v1',dtBusy=false;
@@ -1015,9 +1184,6 @@ function dtReadForm(){
   return c;
 }
 function dtOpenCfg(){
-  var cc=clCfg();
-  $('clEp').value=cc.endpoint;$('clKey').value=cc.key;
-  clToggle($('clOn'),cc.on);clQn();$('clReport').textContent='';
   var c=dtCfg();
   $('dtHook').value=c.webhook;
   $('dtKw').value=c.keyword;
@@ -1100,6 +1266,7 @@ $('dtRetry').addEventListener('click',function(){
 
 /* ===== SECTION: changelog ===== */
 var CHANGELOG=[
+{v:'V1.030',d:'界面改版：默认配色改为钉钉风格蓝白（按钮等功能色保持不变），新增配色方案，可在深蓝工业、蓝白、淡紫白、暖米白、青绿白之间切换并自动记住；云端接入改为「唯一配置区」——管理员配置一次后全员打开即自动上报，同事无需再填写任何地址或口令，并在版本面板下方提供连接状态自检与本机覆盖入口。'},
 {v:'V1.029',d:'新增云端共享：记录与清点结果自动上报云端，钉钉工作台查看端可同步查看历史记录与遗漏名单；支持管理员开启异常自动通知、组织成员共同设置最多 3 位指定人，异常时群内 @ 或工作通知直达。'},
 {v:'V1.028',d:'新增钉钉数据同步：记录、清点、历史三类数据可在结束后自动推送到钉钉群机器人，支持「自定义关键词」与「加签」两种安全校验方式，含待同步队列、失败自动重试与逐条同步状态标记。'},
 {v:'V1.027',d:'新增历史记录功能：自动保存每次记录与清点数据，支持查看历史详情、从"已记录待清点"状态继续清点，避免数据丢失。预留钉钉数据推送接口。'},
@@ -1132,13 +1299,14 @@ var CHANGELOG=[
 {v:'V1.000',d:'项目启动：开始进行NFC工具清点应用的开发，确定技术方案为Web NFC + PWA单文件网页应用。'}
 ];
 function showChangelog(){
-  var el=$('clgBody'),h='';
+  var el=$('clgList'),h='';
   for(var i=0;i<CHANGELOG.length;i++){
     if(i>0)h+='<hr class="clg-sep">';
     h+='<div class="clg-v">'+CHANGELOG[i].v+'</div>';
     h+='<div class="clg-d">'+CHANGELOG[i].d+'</div>';
   }
   el.innerHTML=h;
+  renderThemeGrid();cfgRefresh();
   $('clgMask').classList.add('show');
 }
 function hideChangelog(){$('clgMask').classList.remove('show')}
@@ -1148,11 +1316,12 @@ $('clgMask').addEventListener('click',function(e){if(e.target===$('clgMask'))hid
 
 /* ===== SECTION: init ===== */
 (function(){
+  applyTheme(curTheme(),true);
   if('NDEFReader' in window)$('bwarn').classList.remove('show');
   else{$('bwarn').classList.add('show');$('btnRec').disabled=true}
   showMain();
   try{dtRefreshQn();dtFlush()}catch(e){}
-  try{clQn();clFlush()}catch(e){}
+  try{clFlush();cfgRefresh()}catch(e){}
 })();
 </script>
 </body>
